@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Zanik Zuhri – Linux System Administrator & Cloud Support Engineer, Dubai UAE. 4+ years experience in cloud infrastructure, Docker, security, automation."/>
+<title>Zanik Zuhri · Cloud Engineer · Dubai UAE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0a0a0a;
+  --bg2:#111111;
+  --glass:rgba(255,255,255,0.03);
+  --gb:rgba(255,255,255,0.08);
+  --blue:#4169e1;
+  --blue2:#2952cc;
+  --cyan:#6fa3f7;
+  --gray:#9ca3af;
+  --white:#e8eaed;
+  --muted:#555f70;
+  --fd:'Bebas Neue',sans-serif;
+  --fb:'Outfit',sans-serif;
+  --fm:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--white);font-family:var(--fb);overflow-x:hidden;cursor:none;line-height:1.6}
+::selection{background:rgba(65,105,225,.35);color:#fff}
+a{text-decoration:none;color:inherit}
+
+/* CURSOR */
+#cur{position:fixed;width:10px;height:10px;background:var(--blue);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform .12s,background .2s}
+#cur-ring{position:fixed;width:34px;height:34px;border:1.5px solid rgba(65,105,225,.4);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s}
+
+/* ORBS */
+.orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);animation:orbF var(--d,20s) var(--dl,0s) infinite alternate ease-in-out}
+.o1{width:700px;height:700px;background:radial-gradient(circle,rgba(41,82,204,.38),transparent 70%);top:-15%;left:-15%;--d:18s}
+.o2{width:500px;height:500px;background:radial-gradient(circle,rgba(65,105,225,.18),transparent 70%);top:45%;right:-10%;--d:23s;--dl:-6s}
+.o3{width:450px;height:450px;background:radial-gradient(circle,rgba(100,116,139,.1),transparent 70%);bottom:0;left:25%;--d:26s;--dl:-12s}
+.o4{width:350px;height:350px;background:radial-gradient(circle,rgba(65,105,225,.14),transparent 70%);top:65%;left:45%;--d:15s;--dl:-4s}
+@keyframes orbF{0%{transform:translate(0,0) scale(1)}40%{transform:translate(70px,-90px) scale(1.09)}70%{transform:translate(-50px,70px) scale(.94)}100%{transform:translate(90px,50px) scale(1.06)}}
+
+/* GRAIN */
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 7%;height:66px;background:rgba(10,10,10,.82);backdrop-filter:blur(24px);border-bottom:1px solid var(--gb)}
+.nav-logo{font-family:var(--fd);font-size:1.55rem;letter-spacing:.08em;background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;flex-shrink:0}
+.nav-links{display:flex;gap:2.2rem;list-style:none;align-items:center}
+.nav-links a{font-family:var(--fm);font-size:.72rem;color:var(--muted);letter-spacing:.07em;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--blue);transition:width .3s}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{color:var(--blue) !important;border:1px solid rgba(65,105,225,.35) !important;padding:.4rem 1rem !important;border-radius:6px !important;transition:all .25s !important}
+.nav-cta:hover{background:var(--blue) !important;color:#fff !important;box-shadow:0 0 28px rgba(65,105,225,.4) !important}
+.nav-cta::after{display:none !important}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.ham span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px;transition:.3s}
+
+/* SECTION */
+section{position:relative;z-index:2;padding:110px 7%}
+.s-lbl{font-family:var(--fm);font-size:.68rem;color:var(--blue);letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:.9rem;opacity:0;transform:translateY(16px);transition:.55s ease}
+.s-lbl::before{content:'';width:28px;height:1px;background:var(--blue);flex-shrink:0}
+.s-title{font-family:var(--fd);font-size:clamp(2.6rem,5.5vw,5rem);letter-spacing:.03em;line-height:.95;margin-bottom:1.6rem;opacity:0;transform:translateY(26px);transition:.65s .08s ease}
+.s-title .gb{background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.s-title .gg{background:linear-gradient(135deg,#94a3b8,#6b7280);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.s-lbl.in,.s-title.in{opacity:1;transform:none}
+
+/* SCROLL REVEAL */
+.rv{opacity:0;transform:translateY(44px);transition:opacity .75s cubic-bezier(.4,0,.2,1),transform .75s cubic-bezier(.4,0,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv-sc{opacity:0;transform:scale(.93);transition:opacity .65s ease,transform .65s ease}
+.rv-sc.in{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-55px);transition:opacity .75s ease,transform .75s ease}
+.rv-l.in{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(55px);transition:opacity .75s ease,transform .75s ease}
+.rv-r.in{opacity:1;transform:none}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:66px;padding-bottom:60px}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center;width:100%;max-width:1380px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(65,105,225,.07);border:1px solid rgba(65,105,225,.22);border-radius:50px;padding:7px 16px;font-family:var(--fm);font-size:.7rem;color:var(--cyan);letter-spacing:.06em;margin-bottom:1.8rem;opacity:0;animation:hf .8s .15s forwards}
+.bdot{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero-name{font-family:var(--fd);font-size:clamp(3.8rem,7.5vw,8.5rem);letter-spacing:.01em;line-height:.87;margin-bottom:.6rem}
+.hero-name .n1{display:block;color:var(--white);opacity:0;animation:hf .9s .3s forwards}
+.hero-name .n2{display:block;background:linear-gradient(135deg,var(--blue) 15%,var(--cyan) 85%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:0;animation:hf .9s .45s forwards}
+.hero-role{font-family:var(--fm);font-size:.78rem;color:#7a9fd4;letter-spacing:.07em;text-transform:uppercase;margin-bottom:1.4rem;opacity:0;animation:hf .8s .6s forwards}
+.hero-desc{font-size:1rem;color:rgba(232,234,237,.58);line-height:1.85;max-width:500px;margin-bottom:2.2rem;opacity:0;animation:hf .8s .75s forwards}
+.hero-desc strong{color:var(--white)}
+.hero-btns{display:flex;gap:.9rem;flex-wrap:wrap;opacity:0;animation:hf .8s .9s forwards}
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;padding:.8rem 1.9rem;border-radius:10px;font-family:var(--fb);font-weight:600;font-size:.88rem;box-shadow:0 0 36px rgba(65,105,225,.32);transition:all .3s;position:relative;overflow:hidden;border:none;cursor:pointer}
+.btn-p::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.14),transparent);transform:translateX(-100%);transition:transform .4s}
+.btn-p:hover::after{transform:translateX(100%)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 0 60px rgba(65,105,225,.5)}
+.btn-s{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--white);padding:.8rem 1.9rem;border-radius:10px;font-weight:600;font-size:.88rem;border:1px solid rgba(255,255,255,.14);transition:all .3s}
+.btn-s:hover{border-color:rgba(65,105,225,.5);background:rgba(65,105,225,.06);transform:translateY(-3px)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.07);opacity:0;animation:hf .8s 1.05s forwards}
+.hs-v{font-family:var(--fd);font-size:2.2rem;background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.hs-k{font-family:var(--fm);font-size:.62rem;color:var(--muted);letter-spacing:.08em;margin-top:3px}
+@keyframes hf{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO CARD */
+.hero-r{display:flex;justify-content:center;align-items:center;position:relative}
+.card-wrap{perspective:1100px;opacity:0;animation:hf .9s .45s forwards}
+.term-card{background:var(--glass);border:1px solid var(--gb);border-radius:18px;padding:1.8rem;width:330px;backdrop-filter:blur(22px);position:relative;overflow:hidden;transform-style:preserve-3d;box-shadow:0 28px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);animation:cfloat 5.5s ease-in-out infinite}
+@keyframes cfloat{0%,100%{transform:translateY(0) rotateX(2deg) rotateY(-3deg)}50%{transform:translateY(-14px) rotateX(-2deg) rotateY(3deg)}}
+.term-card::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 30% 10%,rgba(65,105,225,.1),transparent 60%)}
+.cgloss{position:absolute;top:-40%;left:-40%;width:80%;height:80%;background:radial-gradient(circle,rgba(255,255,255,.05),transparent 60%);border-radius:50%;pointer-events:none;animation:gloss 6.5s ease-in-out infinite}
+@keyframes gloss{0%,100%{transform:translate(0,0)}50%{transform:translate(55px,35px)}}
+.tbar{display:flex;gap:6px;margin-bottom:1.2rem}
+.td{width:11px;height:11px;border-radius:50%}
+.tr{background:#ff5f57}.ty{background:#ffbd2e}.tg{background:#28c840}
+.term{font-family:var(--fm);font-size:.73rem;line-height:1.95}
+.tl{display:flex;gap:8px}
+.tp{color:var(--blue)}.tc{color:var(--white)}.to{color:rgba(232,234,237,.45)}
+.tok{color:#4ade80}.thi{color:#94a3b8}
+.tcur{display:inline-block;width:7px;height:12px;background:var(--blue);animation:blink 1s infinite;vertical-align:middle;margin-left:2px}
+.fb{position:absolute;background:rgba(15,15,15,.85);border:1px solid var(--gb);border-radius:50px;padding:6px 13px;font-family:var(--fm);font-size:.65rem;backdrop-filter:blur(14px);white-space:nowrap;animation:fbf var(--fd2,4s) var(--fdl,0s) ease-in-out infinite}
+.fb1{top:-22px;right:-35px;color:var(--cyan);border-color:rgba(65,105,225,.28);--fd2:3.6s}
+.fb2{bottom:38px;right:-55px;color:var(--gray);border-color:rgba(148,163,174,.22);--fd2:4.6s;--fdl:-1.2s}
+.fb3{bottom:-22px;left:-35px;color:var(--blue);border-color:rgba(65,105,225,.28);--fd2:5.2s;--fdl:-2.4s}
+@keyframes fbf{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ABOUT */
+#about{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.about-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:5rem;align-items:start;margin-top:3rem}
+.about-text p{color:rgba(232,234,237,.62);margin-bottom:1.25rem;line-height:1.88;font-size:.98rem}
+.about-text p strong{color:var(--white)}
+.about-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.8rem}
+.pill{font-family:var(--fm);font-size:.68rem;padding:5px 13px;border-radius:50px;border:1px solid rgba(65,105,225,.24);color:var(--cyan);background:rgba(65,105,225,.07);transition:all .25s}
+.pill:hover{background:rgba(65,105,225,.17);border-color:rgba(65,105,225,.5);transform:translateY(-2px)}
+.pill.gr{color:var(--gray);background:rgba(100,116,139,.07);border-color:rgba(100,116,139,.24)}
+.pill.gr:hover{background:rgba(100,116,139,.17);border-color:rgba(100,116,139,.5)}
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.acard{background:var(--glass);border:1px solid var(--gb);border-radius:13px;padding:1.3rem;backdrop-filter:blur(16px);transition:all .33s;position:relative;overflow:hidden}
+.acard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blue),transparent);transform:scaleX(0);transition:transform .4s}
+.acard:hover{background:rgba(65,105,225,.05);border-color:rgba(65,105,225,.24);transform:translateY(-4px);box-shadow:0 18px 55px rgba(65,105,225,.11)}
+.acard:hover::after{transform:scaleX(1)}
+.acard-ic{font-size:1.5rem;margin-bottom:.6rem}
+.acard h4{font-family:var(--fd);font-size:.95rem;letter-spacing:.04em;color:var(--white);margin-bottom:.2rem}
+.acard p{font-size:.76rem;color:var(--muted);line-height:1.6}
+
+/* SKILLS */
+#skills{background:var(--bg)}
+.sk-grid{columns:3;column-gap:1.3rem;margin-top:3rem}
+.sk-card{break-inside:avoid;margin-bottom:1.3rem;background:var(--glass);border:1px solid var(--gb);border-radius:13px;padding:1.5rem;backdrop-filter:blur(16px);transition:all .33s;position:relative;overflow:hidden}
+.sk-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .38s}
+.sk-card:hover{border-color:rgba(65,105,225,.28);background:rgba(65,105,225,.04);transform:translateY(-4px);box-shadow:0 20px 60px rgba(65,105,225,.12)}
+.sk-card:hover::before{transform:scaleX(1)}
+.sk-h{display:flex;align-items:center;gap:9px;margin-bottom:1rem}
+.sk-ic{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;background:rgba(65,105,225,.1);border:1px solid rgba(65,105,225,.2);flex-shrink:0}
+.sk-n{font-family:var(--fd);font-size:.9rem;letter-spacing:.04em}
+.sk-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag-b{font-family:var(--fm);font-size:.65rem;padding:3px 9px;border-radius:4px;color:var(--cyan);background:rgba(65,105,225,.08);border:1px solid rgba(65,105,225,.2);transition:all .2s}
+.tag-b:hover{background:rgba(65,105,225,.18);border-color:rgba(65,105,225,.45)}
+.tag-g{font-family:var(--fm);font-size:.65rem;padding:3px 9px;border-radius:4px;color:var(--gray);background:rgba(100,116,139,.08);border:1px solid rgba(100,116,139,.2);transition:all .2s}
+.tag-g:hover{background:rgba(100,116,139,.18);border-color:rgba(100,116,139,.45)}
+
+/* EXPERIENCE */
+#experience{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.exp-wrap{margin-top:3rem;position:relative;padding-left:2rem}
+.exp-wrap::before{content:'';position:absolute;left:5px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--blue),transparent)}
+.exp-item{position:relative;padding-bottom:3rem}
+.exp-item:last-child{padding-bottom:0}
+.exp-dot{position:absolute;left:-1.85rem;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg2);border:2px solid var(--muted);transition:all .3s}
+.exp-item:hover .exp-dot{border-color:var(--blue);box-shadow:0 0 14px rgba(65,105,225,.5)}
+.exp-dot.now{background:var(--blue);border-color:var(--blue);box-shadow:0 0 16px rgba(65,105,225,.7);animation:np 2s infinite}
+@keyframes np{0%,100%{box-shadow:0 0 16px rgba(65,105,225,.7)}50%{box-shadow:0 0 30px rgba(65,105,225,.95),0 0 55px rgba(65,105,225,.35)}}
+.exp-card{background:var(--glass);border:1px solid var(--gb);border-radius:13px;padding:1.7rem 1.9rem;backdrop-filter:blur(16px);transition:all .33s}
+.exp-card:hover{border-color:rgba(65,105,225,.24);background:rgba(65,105,225,.03);box-shadow:0 14px 55px rgba(65,105,225,.1);transform:translateX(5px)}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem;margin-bottom:.3rem}
+.exp-role{font-family:var(--fd);font-size:1.25rem;letter-spacing:.03em;color:var(--white)}
+.exp-period{font-family:var(--fm);font-size:.66rem;color:var(--cyan);background:rgba(65,105,225,.1);border:1px solid rgba(65,105,225,.22);padding:3px 9px;border-radius:4px;white-space:nowrap}
+.exp-co{font-family:var(--fm);font-size:.76rem;color:var(--blue);margin-bottom:.9rem}
+.exp-ul{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.exp-ul li{font-size:.88rem;color:rgba(232,234,237,.62);padding-left:1.2rem;position:relative;line-height:1.6}
+.exp-ul li::before{content:'▸';position:absolute;left:0;color:var(--blue)}
+.exp-ul li strong{color:var(--white)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.chip{font-family:var(--fm);font-size:.63rem;padding:2px 8px;border-radius:3px;background:rgba(65,105,225,.1);color:var(--blue);border:1px solid rgba(65,105,225,.2)}
+
+/* PROJECTS */
+#projects{background:var(--bg)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem}
+.proj-card{background:var(--glass);border:1px solid var(--gb);border-radius:15px;padding:1.9rem;backdrop-filter:blur(16px);transition:all .4s cubic-bezier(.175,.885,.32,1.275);position:relative;overflow:hidden;cursor:default}
+.proj-card::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -10%,rgba(65,105,225,.1),transparent 65%);opacity:0;transition:opacity .4s}
+.proj-card:hover{border-color:rgba(65,105,225,.34);transform:translateY(-9px) scale(1.01);box-shadow:0 28px 85px rgba(65,105,225,.17)}
+.proj-card:hover::after{opacity:1}
+.proj-num{font-family:var(--fm);font-size:.62rem;color:var(--muted);letter-spacing:.12em;margin-bottom:.9rem}
+.proj-emoji{font-size:2rem;margin-bottom:.9rem;display:block;animation:esway 3.5s ease-in-out infinite}
+@keyframes esway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.proj-title{font-family:var(--fd);font-size:1.28rem;letter-spacing:.03em;line-height:1.2;margin-bottom:.7rem}
+.proj-desc{font-size:.85rem;color:rgba(232,234,237,.58);line-height:1.74;margin-bottom:1.4rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:5px}
+.ptag{font-family:var(--fm);font-size:.62rem;padding:2px 8px;border-radius:3px;background:rgba(65,105,225,.09);color:var(--blue);border:1px solid rgba(65,105,225,.2)}
+
+/* CONTACT */
+#contact{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem;align-items:start}
+.ci-p{font-size:.97rem;color:rgba(232,234,237,.62);line-height:1.88;margin-bottom:2.2rem}
+.ci-p strong{color:var(--white)}
+.clinks{display:flex;flex-direction:column;gap:.85rem}
+.clink{display:flex;align-items:center;gap:1rem;background:var(--glass);border:1px solid var(--gb);border-radius:11px;padding:.9rem 1.1rem;backdrop-filter:blur(16px);transition:all .3s;color:var(--white)}
+.clink:hover{border-color:rgba(65,105,225,.28);background:rgba(65,105,225,.05);transform:translateX(5px);box-shadow:0 7px 28px rgba(65,105,225,.1)}
+.clink-ico{width:37px;height:37px;border-radius:8px;background:rgba(65,105,225,.1);border:1px solid rgba(65,105,225,.2);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.clink-lbl{font-family:var(--fm);font-size:.6rem;color:var(--muted);letter-spacing:.08em}
+.clink-val{font-size:.86rem;font-weight:500;margin-top:1px}
+.cform{background:var(--glass);border:1px solid var(--gb);border-radius:15px;padding:2rem;backdrop-filter:blur(16px)}
+.cf-head{font-family:var(--fm);font-size:.66rem;color:var(--blue);letter-spacing:.15em;margin-bottom:1.5rem}
+.fg{margin-bottom:1.1rem}
+.fg label{display:block;font-family:var(--fm);font-size:.63rem;color:var(--muted);letter-spacing:.1em;margin-bottom:6px}
+.fg input,.fg textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--gb);border-radius:7px;padding:.72rem .95rem;font-family:var(--fb);font-size:.88rem;color:var(--white);outline:none;transition:border-color .2s,box-shadow .2s;resize:vertical}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--muted)}
+.fg input:focus,.fg textarea:focus{border-color:rgba(65,105,225,.5);box-shadow:0 0 0 3px rgba(65,105,225,.1)}
+.fg textarea{min-height:108px}
+.btn-send{width:100%;padding:.88rem;background:linear-gradient(135deg,var(--blue2),var(--blue));border:none;border-radius:9px;color:#fff;font-family:var(--fb);font-weight:600;font-size:.88rem;cursor:pointer;transition:all .3s;box-shadow:0 0 28px rgba(65,105,225,.28)}
+.btn-send:hover{transform:translateY(-2px);box-shadow:0 0 55px rgba(65,105,225,.5)}
+
+/* FOOTER */
+footer{position:relative;z-index:2;background:var(--bg);border-top:1px solid var(--gb);padding:2.2rem 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.f-logo{font-family:var(--fd);font-size:1.35rem;letter-spacing:.06em;background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.f-copy,.f-tag{font-family:var(--fm);font-size:.66rem;color:var(--muted)}
+.f-tag span{color:var(--blue)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.sk-grid{columns:2}}
+@media(max-width:900px){
+  section{padding:80px 6%}
+  nav{padding:0 6%}
+  footer{padding:2rem 6%}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-r{display:none}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+  .contact-grid{grid-template-columns:1fr;gap:2.5rem}
+  .proj-grid{grid-template-columns:1fr 1fr}
+  .sk-grid{columns:2}
+  .nav-links{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:1.1rem;padding:1.4rem 6%;background:rgba(10,10,10,.97);backdrop-filter:blur(22px);border-bottom:1px solid var(--gb)}
+  .nav-links.open{display:flex}
+  .ham{display:flex}
+  .nav-cta{display:none !important}
+  .hero-name{font-size:clamp(3.4rem,13vw,6.5rem) !important}
+  .s-title{font-size:clamp(2.2rem,7.5vw,3.8rem)}
+  .exp-top{flex-direction:column;gap:.35rem}
+  .exp-period{align-self:flex-start}
+}
+@media(max-width:620px){
+  section{padding:70px 5%}
+  nav{padding:0 5%}
+  footer{padding:1.8rem 5%;flex-direction:column;text-align:center}
+  .hero-name{font-size:clamp(3.2rem,15vw,5.5rem) !important}
+  .s-title{font-size:clamp(2rem,9.5vw,3rem)}
+  .hero-stats{gap:1.4rem}
+  .hs-v{font-size:1.9rem}
+  .hero-btns{flex-direction:column}
+  .btn-p,.btn-s{justify-content:center;width:100%}
+  .about-cards{grid-template-columns:1fr 1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .sk-grid{columns:1}
+}
+@media(max-width:420px){
+  section{padding:60px 4.5%}
+  nav{padding:0 4.5%}
+  .hero-name{font-size:clamp(3rem,17vw,5rem) !important}
+  .about-cards{grid-template-columns:1fr}
+  .hero-badge{font-size:.62rem;padding:6px 11px}
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(65,105,225,.38);border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:var(--blue)}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<div class="orbs">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="orb o3"></div><div class="orb o4"></div>
+</div>
+<div class="grain"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <span class="nav-logo">ZZ /</span>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="ham" id="ham"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid">
+    <div class="hero-l">
+      <div class="hero-badge"><span class="bdot"></span>AVAILABLE · DUBAI, UAE 🇦🇪</div>
+      <h1 class="hero-name">
+        <span class="n1">ZANIK</span>
+        <span class="n2">ZUHRI</span>
+      </h1>
+      <p class="hero-role">LINUX SYSADMIN &nbsp;·&nbsp; CLOUD ENGINEER &nbsp;·&nbsp; INFRA SPECIALIST</p>
+      <p class="hero-desc">
+        <strong>4+ years</strong> engineering cloud infrastructure across UAE &amp; South Asia.
+        Expert in <strong>Ubuntu cloud deployments</strong>, Docker orchestration, security hardening,
+        and automation — currently maintaining <strong>99% uptime</strong> in Dubai production.
+      </p>
+      <div class="hero-btns">
+        <a href="Zanik_Zuhri_CV.docx" download class="btn-p">↓ Download CV</a>
+        <a href="#contact" class="btn-s">✉ Contact Me</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hs-v" data-count="4">0</div><div class="hs-k">YRS EXP</div></div>
+        <div><div class="hs-v" data-count="99">0</div><div class="hs-k">% UPTIME</div></div>
+        <div><div class="hs-v" data-count="100">0</div><div class="hs-k">USERS+</div></div>
+        <div><div class="hs-v">1yr</div><div class="hs-k">GCC · UAE</div></div>
+      </div>
+    </div>
+    <div class="hero-r">
+      <div class="card-wrap">
+        <div class="term-card" id="termCard">
+          <div class="cgloss"></div>
+          <div class="tbar"><div class="td tr"></div><div class="td ty"></div><div class="td tg"></div></div>
+          <div class="term">
+            <span class="tl"><span class="tp">zanik@prod:~$</span>&nbsp;<span class="tc">whoami</span></span>
+            <span class="tl"><span class="to">cloud-engineer · dubai, uae</span></span>
+            <span class="tl">&nbsp;</span>
+            <span class="tl"><span class="tp">zanik@prod:~$</span>&nbsp;<span class="tc">docker ps</span></span>
+            <span class="tl"><span class="tok">✓ trading-app&nbsp;&nbsp;&nbsp;&nbsp;UP</span></span>
+            <span class="tl"><span class="tok">✓ nginx-proxy&nbsp;&nbsp;&nbsp;&nbsp;UP</span></span>
+            <span class="tl"><span class="tok">✓ mongodb&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UP</span></span>
+            <span class="tl"><span class="tok">✓ netdata&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UP</span></span>
+            <span class="tl">&nbsp;</span>
+            <span class="tl"><span class="tp">zanik@prod:~$</span>&nbsp;<span class="tc">uptime</span></span>
+            <span class="tl"><span class="thi">99% — zero critical incidents</span></span>
+            <span class="tl">&nbsp;</span>
+            <span class="tl"><span class="tp">zanik@prod:~$</span>&nbsp;<span class="tcur"></span></span>
+          </div>
+        </div>
+        <div class="fb fb1">☁️ Hetzner Cloud</div>
+        <div class="fb fb2">⚡ 99% Uptime</div>
+        <div class="fb fb3">🔒 Security Hardened</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="s-lbl rv">About Me</div>
+  <h2 class="s-title rv">Engineering <span class="gb">Reliable</span><br/><span class="gg">Infrastructure</span></h2>
+  <div class="about-grid">
+    <div class="rv-l">
+      <div class="about-text">
+        <p>I'm a <strong>Linux System Administrator and Cloud Support Engineer</strong> based in <strong>Dubai, UAE</strong>, with over 4 years of experience building, securing, and automating IT infrastructure across enterprise environments.</p>
+        <p>Specialized in <strong>Ubuntu-based cloud deployments on Hetzner</strong>, full Docker orchestration with Nginx reverse proxy, SSL automation, and security hardening via Fail2Ban, Cloudflare WAF and SSH hardening — actively preventing DDoS, XSS, and brute-force attacks.</p>
+        <p>Deep experience deploying <strong>enterprise networks</strong> with MikroTik, Cisco, and Huawei devices. Led structured cabling and full IT office setup projects, supporting 100+ users across multiple organizations.</p>
+      </div>
+      <div class="about-pills">
+        <span class="pill">Ubuntu Server</span><span class="pill">Docker / Compose</span>
+        <span class="pill">Nginx</span><span class="pill gr">VMware vSphere</span>
+        <span class="pill">Bash Scripting</span><span class="pill gr">Cloudflare WAF</span>
+        <span class="pill">Fail2Ban</span><span class="pill">MongoDB</span>
+        <span class="pill gr">MikroTik</span><span class="pill">Cisco</span>
+      </div>
+    </div>
+    <div class="about-cards rv-r">
+      <div class="acard rv-sc"><div class="acard-ic">☁️</div><h4>CLOUD INFRA</h4><p>Hetzner · VMware vSphere · Hyper-V · SSL automation</p></div>
+      <div class="acard rv-sc"><div class="acard-ic">🐳</div><h4>CONTAINERS</h4><p>Docker · Compose · Nginx reverse proxy · MongoDB</p></div>
+      <div class="acard rv-sc"><div class="acard-ic">🔒</div><h4>SECURITY</h4><p>Fail2Ban · Cloudflare WAF · SSH hardening · DDoS mitigation</p></div>
+      <div class="acard rv-sc"><div class="acard-ic">⚡</div><h4>AUTOMATION</h4><p>Bash · Cron · Netdata · Uptime Kuma · Telegram alerts</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="s-lbl rv">Technical Skills</div>
+  <h2 class="s-title rv">Full-Stack <span class="gb">Infrastructure</span><br/>Expertise</h2>
+  <div class="sk-grid">
+    <div class="sk-card rv"><div class="sk-h"><div class="sk-ic">🐧</div><span class="sk-n">Operating Systems</span></div><div class="sk-tags"><span class="tag-b">Ubuntu Server</span><span class="tag-b">Linux Mint</span><span class="tag-g">Windows Server 2022</span><span class="tag-b">macOS</span></div></div>
+    <div class="sk-card rv"><div class="sk-h"><div class="sk-ic">☁️</div><span class="sk-n">Cloud & Virtualization</span></div><div class="sk-tags"><span class="tag-b">Hetzner Cloud</span><span class="tag-g">VMware vSphere</span><span class="tag-g">Hyper-V</span></div></div>
+    <div class="sk-card rv"><div class="sk-h"><div class="sk-ic">🐳</div><span class="sk-n">Containers & Web Stack</span></div><div class="sk-tags"><span class="tag-b">Docker</span><span class="tag-b">Docker Compose</span><span class="tag-g">Nginx</span><span class="tag-b">MongoDB</span><span class="tag-b">Reverse Proxy</span><span class="tag-g">SSL / Let's Encrypt</span></div></div>
+    <div class="sk-card rv"><div class="sk-h"><div class="sk-ic">📊</div><span class="sk-n">Monitoring & Automation</span></div><div class="sk-tags"><span class="tag-b">Netdata</span><span class="tag-b">Uptime Kuma</span><span class="tag-g">Bash Scripting</span><span class="tag-b">Cron Jobs</span><span class="tag-b">Telegram Alerts</span></div></div>
+    <div class="sk-card rv"><div class="sk-h"><div class="sk-ic">🔒</div><span class="sk-n">Security</span></div><div class="sk-tags"><span class="tag-b">Fail2Ban</span><span class="tag-g">Cloudflare WAF</span><span class="tag-b">SSH Hardening</span><span class="tag-b">DDoS Mitigation</span><span class="tag-b">XSS Protection</span></div></div>
+    <div class="sk-card rv"><div class="sk-h"><div class="sk-ic">🌐</div><span class="sk-n">Networking</span></div><div class="sk-tags"><span class="tag-g">MikroTik</span><span class="tag-b">Cisco Switches</span><span class="tag-b">Huawei Routers</span><span class="tag-b">Access Points</span><span class="tag-b">Mesh Networks</span><span class="tag-g">Structured Cabling</span></div></div>
+    <div class="sk-card rv"><div class="sk-h"><div class="sk-ic">🏢</div><span class="sk-n">Enterprise Tools</span></div><div class="sk-tags"><span class="tag-b">Google Workspace</span><span class="tag-g">ESET Enterprise</span><span class="tag-g">Bitdefender</span><span class="tag-b">DNS / Cloudflare</span><span class="tag-b">Name.com</span></div></div>
+    <div class="sk-card rv"><div class="sk-h"><div class="sk-ic">💻</div><span class="sk-n">Programming</span></div><div class="sk-tags"><span class="tag-g">C#</span><span class="tag-b">HTML</span><span class="tag-b">JavaScript</span><span class="tag-g">Bash</span></div></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="s-lbl rv">Experience</div>
+  <h2 class="s-title rv">Career <span class="gb">Timeline</span></h2>
+  <div class="exp-wrap">
+    <div class="exp-item rv">
+      <div class="exp-dot now"></div>
+      <div class="exp-card">
+        <div class="exp-top"><span class="exp-role">IT Technician / Cloud Administrator</span><span class="exp-period">APR 2025 – Present</span></div>
+        <div class="exp-co">Aria Star Technology L.L.C — Dubai, UAE 🇦🇪</div>
+        <ul class="exp-ul">
+          <li>Manage Ubuntu cloud servers on <strong>Hetzner</strong> for crypto AI trading applications</li>
+          <li>Maintained <strong>99% uptime</strong> through proactive monitoring &amp; automation</li>
+          <li>Implemented <strong>Docker, Nginx, Fail2Ban, and Cloudflare WAF</strong> from scratch</li>
+          <li>Automated hourly backups with Bash scripting and cron jobs</li>
+          <li>Blocked DDoS attacks, SSH brute-force, XSS, and malicious bot traffic</li>
+          <li>Managed DNS via Name.com &amp; Cloudflare — administers VMware vSphere &amp; Google Workspace</li>
+        </ul>
+        <div class="chips"><span class="chip">Docker</span><span class="chip">Hetzner</span><span class="chip">Nginx</span><span class="chip">Fail2Ban</span><span class="chip">Cloudflare WAF</span><span class="chip">VMware</span></div>
+      </div>
+    </div>
+    <div class="exp-item rv">
+      <div class="exp-dot"></div>
+      <div class="exp-card">
+        <div class="exp-top"><span class="exp-role">IT Officer</span><span class="exp-period">SEP 2023 – DEC 2024</span></div>
+        <div class="exp-co">Women In Need Ltd — Colombo, Sri Lanka 🇱🇰</div>
+        <ul class="exp-ul">
+          <li>Managed complete IT infrastructure — servers, switches, user endpoints</li>
+          <li>Resolved escalated incidents within SLO targets (L2 support)</li>
+          <li>Led <strong>structured cabling and full office IT setup</strong> projects</li>
+          <li>AV technical support for <strong>USAID &amp; UNFPA</strong> organizational events</li>
+          <li>Oversaw IT procurement and technology evaluation</li>
+        </ul>
+        <div class="chips"><span class="chip">Enterprise Network</span><span class="chip">Structured Cabling</span><span class="chip">AV Support</span><span class="chip">IT Procurement</span></div>
+      </div>
+    </div>
+    <div class="exp-item rv">
+      <div class="exp-dot"></div>
+      <div class="exp-card">
+        <div class="exp-top"><span class="exp-role">IT Technician</span><span class="exp-period">NOV 2022 – AUG 2023</span></div>
+        <div class="exp-co">The Technocity (PVT) Ltd — Colombo, Sri Lanka 🇱🇰</div>
+        <ul class="exp-ul">
+          <li>Supported <strong>100+ users</strong> across Windows environments</li>
+          <li>Configured <strong>Cisco</strong> networking devices and enterprise access points</li>
+          <li>Resolved desktop, laptop, and network-related issues</li>
+          <li>Assisted in enterprise infrastructure deployment</li>
+        </ul>
+        <div class="chips"><span class="chip">Cisco</span><span class="chip">Windows</span><span class="chip">Network Config</span></div>
+      </div>
+    </div>
+    <div class="exp-item rv">
+      <div class="exp-dot"></div>
+      <div class="exp-card">
+        <div class="exp-top"><span class="exp-role">Junior IT System Executive</span><span class="exp-period">NOV 2021 – OCT 2022</span></div>
+        <div class="exp-co">Sinwa Adhesives (PVT) Ltd — Colombo, Sri Lanka 🇱🇰</div>
+        <ul class="exp-ul">
+          <li>IT support for <strong>50+ users</strong></li>
+          <li>Installed and configured servers from scratch</li>
+          <li>Managed enterprise antivirus (ESET / Bitdefender)</li>
+          <li>Supported virtualization and internal systems maintenance</li>
+        </ul>
+        <div class="chips"><span class="chip">Server Setup</span><span class="chip">Virtualization</span><span class="chip">ESET Enterprise</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="s-lbl rv">Projects</div>
+  <h2 class="s-title rv">Key <span class="gb">Infrastructure</span><br/>Deployments</h2>
+  <div class="proj-grid">
+    <div class="proj-card rv">
+      <div class="proj-num">PROJECT — 01</div>
+      <span class="proj-emoji">₿</span>
+      <h3 class="proj-title">Crypto AI Trading Infrastructure</h3>
+      <p class="proj-desc">Production cloud on Hetzner for a cryptocurrency AI trading app. Full Docker orchestration, Nginx + SSL, Cloudflare WAF, Fail2Ban, automated hourly backups, and real-time Telegram incident alerts.</p>
+      <div class="proj-tags"><span class="ptag">Hetzner</span><span class="ptag">Docker Compose</span><span class="ptag">Nginx</span><span class="ptag">Cloudflare WAF</span><span class="ptag">MongoDB</span><span class="ptag">Bash Automation</span></div>
+    </div>
+    <div class="proj-card rv">
+      <div class="proj-num">PROJECT — 02</div>
+      <span class="proj-emoji">🏢</span>
+      <h3 class="proj-title">Enterprise Network Deployment</h3>
+      <p class="proj-desc">Led complete network infrastructure for Women In Need Ltd. Structured cabling, MikroTik config, enterprise switches, server room setup, IT documentation, and AV delivery for USAID / UNFPA events.</p>
+      <div class="proj-tags"><span class="ptag">MikroTik</span><span class="ptag">Cisco Switches</span><span class="ptag">Structured Cabling</span><span class="ptag">Windows Server</span></div>
+    </div>
+    <div class="proj-card rv">
+      <div class="proj-num">PROJECT — 03</div>
+      <span class="proj-emoji">📡</span>
+      <h3 class="proj-title">Automation & Monitoring System</h3>
+      <p class="proj-desc">Built comprehensive monitoring with Netdata (real-time metrics), Uptime Kuma (availability), and Telegram bot for instant alerts. Automated cron backup scripts with failure notifications.</p>
+      <div class="proj-tags"><span class="ptag">Netdata</span><span class="ptag">Uptime Kuma</span><span class="ptag">Telegram API</span><span class="ptag">Bash</span><span class="ptag">Cron</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="s-lbl rv">Contact</div>
+  <h2 class="s-title rv">Let's <span class="gb">Connect</span></h2>
+  <div class="contact-grid">
+    <div class="rv-l">
+      <p class="ci-p">Based in <strong>Dubai, UAE</strong> and open to cloud infrastructure, Linux administration, and IT engineering opportunities. Available for full-time roles, contracts, or consultations.</p>
+      <div class="clinks">
+        <a href="mailto:zanikzuhri@gmail.com" class="clink">
+          <div class="clink-ico">✉️</div>
+          <div><div class="clink-lbl">EMAIL</div><div class="clink-val">zanikzuhri@gmail.com</div></div>
+        </a>
+        <a href="tel:+971563879720" class="clink">
+          <div class="clink-ico">📱</div>
+          <div><div class="clink-lbl">PHONE · WHATSAPP</div><div class="clink-val">+971 56 387 9720</div></div>
+        </a>
+        <a href="https://linkedin.com/in/zanikzuhri" target="_blank" rel="noopener" class="clink">
+          <div class="clink-ico">💼</div>
+          <div><div class="clink-lbl">LINKEDIN</div><div class="clink-val">linkedin.com/in/zanikzuhri</div></div>
+        </a>
+        <div class="clink" style="cursor:default">
+          <div class="clink-ico">📍</div>
+          <div><div class="clink-lbl">LOCATION</div><div class="clink-val">Dubai, United Arab Emirates 🇦🇪</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cform rv-r">
+      <div class="cf-head">// SEND A MESSAGE</div>
+      <div class="fg"><label>YOUR NAME</label><input type="text" placeholder="John Smith"/></div>
+      <div class="fg"><label>EMAIL ADDRESS</label><input type="email" placeholder="john@company.com"/></div>
+      <div class="fg"><label>SUBJECT</label><input type="text" placeholder="Job Opportunity / Collaboration"/></div>
+      <div class="fg"><label>MESSAGE</label><textarea placeholder="Tell me about the opportunity..."></textarea></div>
+      <button class="btn-send" onclick="sendForm(this)">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="f-logo">ZANIK ZUHRI</span>
+  <span class="f-copy">© 2025 Zanik Zuhri. All rights reserved.</span>
+  <span class="f-tag">Linux + Cloud + <span>Dubai 🇦🇪</span></span>
+</footer>
+
+<script>
+/* CURSOR */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+
+/* SCROLL REVEAL */
+const rvEls=document.querySelectorAll('.rv,.rv-sc,.rv-l,.rv-r,.s-lbl,.s-title');
+new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const sibs=[...e.target.parentElement.children].filter(c=>c.classList.contains('rv')||c.classList.contains('rv-sc'));
+    const di=sibs.indexOf(e.target);
+    setTimeout(()=>e.target.classList.add('in'),Math.max(0,di)*75);
+  });
+},{threshold:.08,rootMargin:'0px 0px -35px 0px'}).observe=function(el){IntersectionObserver.prototype.observe.call(this,el)};
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const sibs=[...e.target.parentElement.children].filter(c=>c.classList.contains('rv')||c.classList.contains('rv-sc'));
+    const di=sibs.indexOf(e.target);
+    setTimeout(()=>e.target.classList.add('in'),Math.max(0,di)*75);
+    obs.unobserve(e.target);
+  });
+},{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+rvEls.forEach(el=>obs.observe(el));
+
+/* COUNTERS */
+document.querySelectorAll('[data-count]').forEach(el=>{
+  new IntersectionObserver(([e],o)=>{
+    if(!e.isIntersecting)return;
+    const tgt=+el.dataset.count;let n=0;const step=tgt/55;
+    const iv=setInterval(()=>{n+=step;if(n>=tgt){n=tgt;clearInterval(iv)}el.textContent=Math.floor(n)+(tgt===4?'+':tgt===99?'%':'+')},16);
+    o.unobserve(el);
+  },{threshold:.5}).observe(el);
+});
+
+/* HERO CARD TILT */
+const tc=document.getElementById('termCard');
+if(tc){
+  const w=tc.parentElement.parentElement;
+  w.addEventListener('mousemove',e=>{const r=tc.getBoundingClientRect();tc.style.transform=`rotateY(${(e.clientX-r.left-r.width/2)/r.width*22}deg) rotateX(${-(e.clientY-r.top-r.height/2)/r.height*18}deg)`});
+  w.addEventListener('mouseleave',()=>tc.style.transform='');
+}
+
+/* PROJECT CARD TILT */
+document.querySelectorAll('.proj-card').forEach(c=>{
+  c.addEventListener('mouseenter',()=>c.style.transition='transform .08s ease');
+  c.addEventListener('mouseleave',()=>{c.style.transform='';c.style.transition='all .4s cubic-bezier(.175,.885,.32,1.275)'});
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.transform=`translateY(-9px) scale(1.01) rotateX(${-((e.clientY-r.top)/r.height-.5)*7}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg)`});
+});
+
+/* TEXT SCRAMBLE */
+const SC='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%';
+function scramble(el,text,dur){
+  const ls=text.split('');let f=0,tf=dur/16;
+  const iv=setInterval(()=>{el.textContent=ls.map((ch,i)=>f/tf>i/ls.length?ch:SC[Math.floor(Math.random()*SC.length)]).join('');if(++f>=tf){el.textContent=text;clearInterval(iv)}},16);
+}
+setTimeout(()=>{
+  const n1=document.querySelector('.n1'),n2=document.querySelector('.n2');
+  if(n1)scramble(n1,'ZANIK',720);
+  if(n2)setTimeout(()=>scramble(n2,'ZUHRI',720),180);
+},350);
+
+/* HAMBURGER */
+document.getElementById('ham').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+
+/* ACTIVE NAV */
+window.addEventListener('scroll',()=>{
+  document.querySelectorAll('section[id]').forEach(s=>{
+    const t=s.offsetTop-130,b=t+s.offsetHeight;
+    const l=document.querySelector(`.nav-links a[href="#${s.id}"]`);
+    if(l)l.style.color=window.scrollY>=t&&window.scrollY<b?'var(--white)':'';
+  });
+},{passive:true});
+
+/* FORM */
+function sendForm(btn){
+  const fields=[...btn.closest('.cform').querySelectorAll('input,textarea')];
+  let ok=true;
+  fields.forEach(f=>{if(!f.value.trim()){ok=false;f.style.borderColor='#ef4444';setTimeout(()=>f.style.borderColor='',2000)}});
+  if(!ok)return;
+  btn.textContent='✓ Message Sent!';btn.style.background='linear-gradient(135deg,#059669,#047857)';btn.disabled=true;
+  fields.forEach(f=>f.value='');
+  setTimeout(()=>{btn.textContent='Send Message →';btn.style.background='';btn.disabled=false},4000);
+}
+
+/* SMOOTH SCROLL */
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}}));
+</script>
+</body>
+</html>
